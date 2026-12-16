@@ -1,0 +1,16 @@
+[project]
+name = "phonereader"
+version = "0.1.0"
+description = "Read every text file in a directory one at a time, in a sensible order, on a tiny terminal"
+requires-python = ">=3.9"
+dependencies = ["pygments>=2.15"]
+
+[project.scripts]
+phonereader = "phonereader:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["phonereader"]
