@@ -323,23 +323,28 @@ class Viewer:
         self.content_h = 1
 
     def setup_colors(self):
-        """Dark theme. Uses the 256-colour palette when available."""
+        """Follow the terminal's theme: default fg/bg plus the 16 ANSI colours,
+        which the terminal remaps to its own palette."""
         if not curses.has_colors():
             self.attrs = [0, curses.A_DIM, 0, 0, curses.A_BOLD, 0, curses.A_BOLD, 0, 0]
             return
         curses.start_color()
-        if curses.COLORS >= 256:
-            bg = 235
-            fgs = [252, 244, 114, 173, 175, 80, 111, 180, 173]
-        else:
+        try:
+            curses.use_default_colors()
+            bg = -1
+        except curses.error:
             bg = curses.COLOR_BLACK
-            c = curses
-            fgs = [c.COLOR_WHITE, c.COLOR_CYAN, c.COLOR_GREEN, c.COLOR_YELLOW,
-                   c.COLOR_MAGENTA, c.COLOR_CYAN, c.COLOR_BLUE, c.COLOR_YELLOW,
-                   c.COLOR_YELLOW]
+        c = curses
+        # DEFAULT, COMMENT, STRING, NUMBER, KEYWORD, BUILTIN, DEFNAME, DECORATOR, CONSTANT
+        fgs = [-1 if bg == -1 else c.COLOR_WHITE, -1 if bg == -1 else c.COLOR_WHITE,
+               c.COLOR_GREEN, c.COLOR_YELLOW, c.COLOR_MAGENTA, c.COLOR_CYAN,
+               c.COLOR_BLUE, c.COLOR_YELLOW, c.COLOR_YELLOW]
         for i, fg in enumerate(fgs):
             curses.init_pair(i + 1, fg, bg)
         self.attrs = [curses.color_pair(i + 1) for i in range(len(fgs))]
+        self.attrs[COMMENT] |= curses.A_DIM
+        self.attrs[KEYWORD] |= curses.A_BOLD
+        self.attrs[DEFNAME] |= curses.A_BOLD
         self.scr.bkgd(" ", self.attrs[DEFAULT])
 
     # --- file navigation
