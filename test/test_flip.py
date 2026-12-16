@@ -1,6 +1,6 @@
 import os, subprocess, sys, tempfile, unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
-import phonereader as pr
+import flip as pr
 
 
 def make_repo(files, gitignore=None):

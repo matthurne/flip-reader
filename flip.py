@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""phonereader: read every text file in a directory, one at a time, in a sensible order.
+"""flip: read every text file in a directory, one at a time, in a sensible order.
 
 Built for tiny terminals (a phone over SSH) but sized dynamically, so it works
 on a big desktop screen too.
@@ -16,7 +16,7 @@ reports taps as mouse clicks, the bottom button bar is tappable.
 
 Scrolling and paging never change files; only n / p (or the file buttons) do.
 
-Usage: phonereader.py [DIR] [--list]
+Usage: flip.py [DIR] [--list]
 """
 import curses
 import functools
