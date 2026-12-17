@@ -1,9 +1,24 @@
 [project]
-name = "flip"
+name = "flip-reader"
 version = "0.1.0"
 description = "Read every text file in a directory one at a time, in a sensible order, on a tiny terminal"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Matt Hurne" }]
+keywords = ["terminal", "viewer", "curses", "code-reader", "tui"]
+classifiers = [
+    "Environment :: Console :: Curses",
+    "Operating System :: POSIX",
+    "Programming Language :: Python :: 3",
+    "Topic :: Utilities",
+]
 requires-python = ">=3.9"
 dependencies = ["pygments>=2.15"]
+
+[project.urls]
+Homepage = "https://github.com/matthurne/flip-reader"
+Issues = "https://github.com/matthurne/flip-reader/issues"
 
 [project.scripts]
 flip = "flip:main"
