@@ -305,6 +305,12 @@ HELP = [
 ]
 
 
+# Old ncurses mouse ABIs (e.g. macOS system ncurses 6.0) have no BUTTON5; there
+# the wheel-down event is reported as REPORT_MOUSE_POSITION.
+WHEEL_UP = getattr(curses, "BUTTON4_PRESSED", 0)
+WHEEL_DOWN = getattr(curses, "BUTTON5_PRESSED", 0) or getattr(curses, "REPORT_MOUSE_POSITION", 0)
+
+
 class Viewer:
     def __init__(self, stdscr, root, files):
         self.scr = stdscr
@@ -501,8 +507,8 @@ class Viewer:
             _, x, y, _, bstate = curses.getmouse()
         except curses.error:
             return
-        wheel_up = getattr(curses, "BUTTON4_PRESSED", 0)
-        wheel_down = getattr(curses, "BUTTON5_PRESSED", 0)
+        wheel_up = WHEEL_UP
+        wheel_down = WHEEL_DOWN
         if bstate & wheel_up:
             self.top = max(0, self.top - 3)
         elif bstate & wheel_down:
@@ -548,7 +554,7 @@ def main(argv=None):
         curses.curs_set(0)
         stdscr.keypad(True)
         mask = curses.BUTTON1_PRESSED
-        mask |= getattr(curses, "BUTTON4_PRESSED", 0) | getattr(curses, "BUTTON5_PRESSED", 0)
+        mask |= WHEEL_UP | WHEEL_DOWN
         curses.mousemask(mask)
         curses.mouseinterval(0)
         return Viewer(stdscr, root, files).run()
